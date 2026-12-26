@@ -28,12 +28,12 @@ const { eyebrow, titulo, lead, indoPara = '', saindoDe = 'Balneário Camboriú',
     </ul>
   </div>
   <div class="media">
+    <div class="pic-edge" aria-hidden="true"></div>
     <div class="pic">
       <!-- No computador, aqui entra o vídeo gerado da foto real (Higgsfield), com esta foto como poster. Só depois do OK do Tom. -->
       <Image src={foto} alt="Mario Schmidt ao lado do carro prata de 7 lugares com bagageiro de teto" widths={[480, 768, 1080]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" quality={78} />
       {video && <video class="v-a" muted playsinline preload="none" data-src={video} aria-hidden="true" tabindex="-1"></video>}
       {video && <video class="v-b" muted playsinline preload="none" data-src={video} aria-hidden="true" tabindex="-1"></video>}
     </div>
-    <span class="stripe" aria-hidden="true"></span>
   </div>
 </section>

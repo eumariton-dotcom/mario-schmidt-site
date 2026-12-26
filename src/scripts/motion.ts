@@ -171,10 +171,10 @@ function hero(delay = 0) {
   if (!h) return;
   const title = h.querySelector<HTMLElement>('h1');
   const pic = h.querySelector<HTMLElement>('.pic');
-  const stripe = h.querySelector<HTMLElement>('.media .stripe');
+  const edge = h.querySelector<HTMLElement>('.media .pic-edge');
   const items = h.querySelectorAll<HTMLElement>('[data-hero]');
   if (motionOff()) {
-    gsap.set([items, pic, stripe], { clearProps: 'all' });
+    gsap.set([items, pic, edge], { clearProps: 'all' });
     return;
   }
   if (title) splitWords(title);
@@ -184,23 +184,19 @@ function hero(delay = 0) {
   // estados iniciais só aqui, no script: se o JavaScript não chegar, o topo aparece inteiro
   const cut0 = pic ? Math.round(pic.offsetHeight * Math.tan((11 * Math.PI) / 180)) : 0;
   gsap.set(items, { opacity: 0 });
-  if (pic) gsap.set(pic, { clipPath: mobile ? 'polygon(0 0,100% 0,100% 0px,0 0%)' : `polygon(${cut0}px 0,${cut0}px 0,0 100%,0 100%)` });
-  if (stripe) gsap.set(stripe, mobile ? { scaleX: 0, skewY: -6, transformOrigin: 'left bottom' } : { scaleY: 0, skewX: -11, transformOrigin: 'left bottom' });
+  const clips = [pic, edge].filter(Boolean) as HTMLElement[];
+  if (clips.length) gsap.set(clips, { clipPath: mobile ? 'polygon(0 0,100% 0,100% 0px,0 0%)' : `polygon(${cut0}px 0,${cut0}px 0,0 100%,0 100%)` });
   tl.set(items, { opacity: 1 })
     .fromTo(h.querySelector('.ey'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0)
     .fromTo(words, { yPercent: 110, skewY: 6 }, { yPercent: 0, skewY: 0, duration: 0.7, stagger: 0.05 }, 0.1);
   if (pic) {
     const cut = Math.round(pic.offsetHeight * Math.tan((11 * Math.PI) / 180));
     const drop = Math.round(pic.offsetHeight - window.innerWidth * 0.105);
-    tl.fromTo(pic,
+    tl.fromTo(clips,
       { clipPath: mobile ? 'polygon(0 0,100% 0,100% 0px,0 0%)' : `polygon(${cut}px 0,${cut}px 0,0 100%,0 100%)` },
       { clipPath: mobile ? `polygon(0 0,100% 0,100% ${drop}px,0 100%)` : `polygon(${cut}px 0,100% 0,100% 100%,0 100%)`, duration: 0.9, ease: 'power3.inOut' },
       0.15);
   }
-  // a faixa guarda a inclinação da marca na tween; sem isso o GSAP zera o skew e ela vira uma linha reta
-  if (stripe) tl.fromTo(stripe,
-    mobile ? { scaleX: 0, skewY: -6, transformOrigin: 'left bottom' } : { scaleY: 0, skewX: -11, transformOrigin: 'left bottom' },
-    mobile ? { scaleX: 1, skewY: -6, duration: 0.7 } : { scaleY: 1, skewX: -11, duration: 0.7 }, 0.55);
   tl.fromTo(h.querySelector('.lead'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.5)
     .fromTo(h.querySelectorAll('.acts > *'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08 }, 0.65)
     .fromTo(h.querySelectorAll('.facts li'), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.06 }, 0.85);
@@ -215,9 +211,9 @@ function hero(delay = 0) {
 function heroVideo() {
   const hero = document.querySelector<HTMLElement>('.hero');
   const vids = hero ? [...hero.querySelectorAll<HTMLVideoElement>('video[data-src]')] : [];
-  if (!hero || vids.length < 2 || motionOff() || !desktop()) return;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (conn?.saveData) return;
+  if (!hero || vids.length < 2 || motionOff()) return;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (conn?.saveData || /2g/.test(conn?.effectiveType || '')) return;
   const RATE = 0.65;   // câmera lenta
   const FADE = 1.4;    // segundos de relógio da fusão
   let active = 0;
