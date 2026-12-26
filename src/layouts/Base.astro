@@ -57,7 +57,9 @@ const negocio = {
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href={u('/fonts/SairaCondensed-700.woff2')} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={u('/fonts/Barlow-400.woff2')} as="font" type="font/woff2" crossorigin />
-  <script is:inline>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced');try{if(sessionStorage.getItem('ms-pre')==='1')document.documentElement.classList.add('pre-done')}catch(e){}</script>
+  <script is:inline>(function(){var h=document.documentElement;h.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('reduced');try{if(sessionStorage.getItem('ms-pre')==='1')h.classList.add('pre-done')}catch(e){}
+  /* rede lenta ou script com erro: nada fica escondido */
+  setTimeout(function(){if(!h.classList.contains('motion-ready')){h.classList.remove('js');h.classList.add('pre-done');}},2500);})();</script>
   <script type="application/ld+json" set:html={JSON.stringify(negocio)} />
   {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <ClientRouter fallback="swap" />

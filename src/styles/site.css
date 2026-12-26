@@ -7,7 +7,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:hidden}
-body{margin:0;font-family:var(--font-sans);font-size:17px;line-height:27px;background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;font-family:var(--font-sans);font-size:17px;line-height:27px;background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img,svg,video{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -260,13 +260,6 @@ footer .bot{display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:space
 /* Estados iniciais das animações: só com JavaScript e sem reduced motion */
 .js:not(.reduced) [data-reveal]{opacity:0;transform:translateY(24px)}
 .js:not(.reduced) [data-reveal-group] > *{opacity:0;transform:translateY(24px)}
-.js:not(.reduced) .hero [data-hero]{opacity:0}
-.js:not(.reduced) .hero .pic{clip-path:polygon(var(--cut) 0,var(--cut) 0,0 100%,0 100%)}
-.js:not(.reduced) .hero .stripe{transform:skewX(calc(var(--slant) * -1)) scaleY(0)}
-@media (max-width:900px){
-  .js:not(.reduced) .hero .pic{clip-path:polygon(0 0,100% 0,100% 0,0 0)}
-  .js:not(.reduced) .hero .stripe{transform:skewY(-6deg) scaleX(0)}
-}
 .reduced .dest .from i{animation:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -291,7 +284,7 @@ footer .bot{display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:space
 .rm-dash{stroke:var(--border);stroke-opacity:.45;stroke-width:2;stroke-dasharray:10 8;fill:none;vector-effect:non-scaling-stroke}
 .rm-draw{stroke:var(--latao-500);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
 .rm-dot{fill:var(--latao-500);stroke:var(--preto-900);stroke-width:3;filter:drop-shadow(0 0 6px rgba(201,162,75,.6))}
-@media (max-width:900px){.rm-dot{r:4}.rm-draw{stroke-width:2}}
+@media (max-width:900px){.road-main{display:none}.road .dot-car{filter:none}}
 body{position:relative}
 
 .bg-stripe{position:fixed;top:-25vh;right:4vw;width:22vw;height:150vh;background:var(--latao-500);opacity:.045;transform:skewX(calc(var(--slant) * -1));pointer-events:none;z-index:1}

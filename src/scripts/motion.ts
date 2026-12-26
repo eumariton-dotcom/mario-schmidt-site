@@ -7,6 +7,7 @@ import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+ScrollTrigger.config({ ignoreMobileResize: true }); // barra de endereço do celular não recalcula tudo
 (window as unknown as { __ST?: typeof ScrollTrigger }).__ST = ScrollTrigger; // só para depurar no console
 
 const html = document.documentElement;
@@ -65,10 +66,14 @@ document.addEventListener('astro:before-preparation', (ev) => {
   e.loader = async () => { await Promise.all([curtainIn(), original()]); };
 });
 document.addEventListener('astro:before-swap', () => { teardown(); });
-document.addEventListener('astro:page-load', () => { setup(); curtainOut(); });
+document.addEventListener('astro:page-load', () => {
+  try { setup(); } catch (e) { console.error(e); html.classList.remove('js'); document.querySelector('.pre')?.remove(); }
+  curtainOut();
+});
 
 /* Montagem de tudo o que anima */
 function setup() {
+  html.classList.add('motion-ready');
   startLenis();
   ctx = gsap.context(() => {
     const delay = preloader();
@@ -176,14 +181,20 @@ function hero(delay = 0) {
   const words = title ? title.querySelectorAll('.w') : [];
   const mobile = !desktop();
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay });
+  // estados iniciais só aqui, no script: se o JavaScript não chegar, o topo aparece inteiro
+  const cut0 = pic ? Math.round(pic.offsetHeight * Math.tan((11 * Math.PI) / 180)) : 0;
+  gsap.set(items, { opacity: 0 });
+  if (pic) gsap.set(pic, { clipPath: mobile ? 'polygon(0 0,100% 0,100% 0px,0 0%)' : `polygon(${cut0}px 0,${cut0}px 0,0 100%,0 100%)` });
+  if (stripe) gsap.set(stripe, mobile ? { scaleX: 0, skewY: -6, transformOrigin: 'left bottom' } : { scaleY: 0, skewX: -11, transformOrigin: 'left bottom' });
   tl.set(items, { opacity: 1 })
     .fromTo(h.querySelector('.ey'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0)
     .fromTo(words, { yPercent: 110, skewY: 6 }, { yPercent: 0, skewY: 0, duration: 0.7, stagger: 0.05 }, 0.1);
   if (pic) {
     const cut = Math.round(pic.offsetHeight * Math.tan((11 * Math.PI) / 180));
+    const drop = Math.round(pic.offsetHeight - window.innerWidth * 0.105);
     tl.fromTo(pic,
-      { clipPath: mobile ? 'polygon(0 0,100% 0,100% 0,0 0)' : `polygon(${cut}px 0,${cut}px 0,0 100%,0 100%)` },
-      { clipPath: mobile ? 'polygon(0 0,100% 0,100% calc(100% - 10.5vw),0 100%)' : `polygon(${cut}px 0,100% 0,100% 100%,0 100%)`, duration: 0.9, ease: 'power3.inOut' },
+      { clipPath: mobile ? 'polygon(0 0,100% 0,100% 0px,0 0%)' : `polygon(${cut}px 0,${cut}px 0,0 100%,0 100%)` },
+      { clipPath: mobile ? `polygon(0 0,100% 0,100% ${drop}px,0 100%)` : `polygon(${cut}px 0,100% 0,100% 100%,0 100%)`, duration: 0.9, ease: 'power3.inOut' },
       0.15);
   }
   // a faixa guarda a inclinação da marca na tween; sem isso o GSAP zera o skew e ela vira uma linha reta
@@ -318,7 +329,7 @@ function roadMain() {
   const svg = document.querySelector<SVGSVGElement>('.road-main');
   const main = document.querySelector<HTMLElement>('main');
   if (!svg || !main) return;
-  if (motionOff()) { svg.remove(); return; }
+  if (motionOff() || !desktop()) { svg.remove(); return; }
   const dash = svg.querySelector<SVGPathElement>('.rm-dash')!;
   const draw = svg.querySelector<SVGPathElement>('.rm-draw')!;
   const dot = svg.querySelector<SVGCircleElement>('.rm-dot')!;
@@ -365,7 +376,9 @@ function pinnedCar() {
   if (motionOff()) return;
   if (!desktop()) {
     // no celular, sem pin: entradas simples
-    gsap.fromTo([frame, stripe], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 80%', once: true } });
+    gsap.fromTo(frame, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 80%', once: true } });
+    if (stripe) gsap.fromTo(stripe, { scaleX: 0, skewX: -11, transformOrigin: 'left center' }, { scaleX: 1, skewX: -11, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 75%', once: true } });
+    gsap.fromTo(head, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 75%', once: true } });
     gsap.fromTo(items, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 70%', once: true } });
     return;
   }
