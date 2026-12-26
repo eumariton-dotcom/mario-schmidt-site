@@ -1,0 +1,18 @@
+---
+interface Props { itens: { n: number | string; unidade: string; texto: string; contar?: boolean }[] }
+const { itens } = Astro.props;
+---
+<section class="sec-inv inv" aria-label="Fatos do serviço">
+  <div class="wrap" style="padding-top:var(--space-12);padding-bottom:var(--space-12)">
+    <div class="band" data-reveal-group>
+      {itens.map((it) => (
+        <div class="it">
+          {typeof it.n === 'number' && it.contar !== false
+            ? <p class="n" data-count={it.n}><span class="val">{it.n}</span><small>{it.unidade}</small></p>
+            : <p class="n"><span>{it.n}</span><small>{it.unidade}</small></p>}
+          <p class="d">{it.texto}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

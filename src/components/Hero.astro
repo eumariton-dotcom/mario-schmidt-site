@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+import foto from '../assets/fotos/mario-schmidt-ao-lado-do-carro.jpg';
+import { u } from '../lib/url';
+interface Props {
+  eyebrow: string; titulo: string; lead: string;
+  indoPara?: string; saindoDe?: string;
+  fatos?: { icone: string; texto: string }[];
+  segundo?: { href: string; texto: string };
+  video?: string;
+}
+const { eyebrow, titulo, lead, indoPara = '', saindoDe = 'Balneário Camboriú', segundo, video = u('/video/hero-mario.mp4'),
+  fatos = [{ icone: 'users', texto: 'Até 6 passageiros' }, { icone: 'luggage', texto: 'Bagageiro de teto' }, { icone: 'route', texto: 'Aeroportos e parques' }] } = Astro.props;
+---
+<section class="hero inv" aria-labelledby="titulo">
+  <div class="txt">
+    <p class="ey" data-hero>{eyebrow}</p>
+    <h1 id="titulo">{titulo}</h1>
+    <p class="lead" data-hero>{lead}</p>
+    <div class="acts" data-hero>
+      <BotaoWhatsApp origem="botao" saindoDe={saindoDe} indoPara={indoPara} />
+      {segundo && <a class="btn b-inv" href={segundo.href}>{segundo.texto}</a>}
+    </div>
+    <ul class="facts" data-hero>
+      {fatos.map((f) => <li><Icon name={f.icone} /> {f.texto}</li>)}
+    </ul>
+  </div>
+  <div class="media">
+    <div class="pic">
+      <!-- No computador, aqui entra o vídeo gerado da foto real (Higgsfield), com esta foto como poster. Só depois do OK do Tom. -->
+      <Image src={foto} alt="Mario Schmidt ao lado do carro prata de 7 lugares com bagageiro de teto" widths={[480, 768, 1080]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" fetchpriority="high" quality={78} />
+      {video && <video class="v-a" muted playsinline preload="none" data-src={video} aria-hidden="true" tabindex="-1"></video>}
+      {video && <video class="v-b" muted playsinline preload="none" data-src={video} aria-hidden="true" tabindex="-1"></video>}
+    </div>
+    <span class="stripe" aria-hidden="true"></span>
+  </div>
+</section>

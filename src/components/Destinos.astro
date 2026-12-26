@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+import { rotasPorOrdem, type Rota } from '../data/site';
+import { u } from '../lib/url';
+interface Props { excluir?: string; titulo?: string; eyebrow?: string; id?: string; alt?: boolean; horizontal?: boolean }
+const { excluir, titulo = 'Rotas que faço toda semana', eyebrow = 'Destinos', id = 'destinos', alt = false, horizontal = false } = Astro.props;
+const lista: Rota[] = rotasPorOrdem.filter((r) => r.slug !== excluir);
+const selos: Record<string, string[]> = {
+  'aeroporto-de-navegantes-balneario-camboriu': ['Ida e volta', 'Acompanho o voo'],
+  'balneario-camboriu-beto-carrero': ['Família e grupos', 'Horário combinado'],
+  'aeroporto-de-florianopolis-balneario-camboriu': ['Ida e volta', 'BR-101'],
+  'blumenau-e-pomerode': ['Passeio', 'Oktoberfest'],
+  'motorista-particular-balneario-camboriu': ['Trabalho e eventos', 'Grupos'],
+};
+---
+<section class:list={['sec', alt && 'sec-alt', horizontal && 'sec-inv h-sec']} id={id} aria-labelledby={`t-${id}`} data-horizontal={horizontal ? '' : undefined}>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 class="h1" id={`t-${id}`} data-mask>{titulo}</h2>
+      <p class="lead">Saindo de Balneário Camboriú. Outros destinos sob consulta.</p>
+    </div>
+  </div>
+  <div class:list={[horizontal ? 'h-pin' : 'wrap']}>
+    <div class:list={[horizontal ? 'h-track' : 'grid-3']} data-reveal-group={horizontal ? undefined : ''}>
+      {lista.map((r, i) => (
+        <a class="dest" href={u(`/${r.slug}`)}>
+          {horizontal && <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+          <span class="from">Balneário Camboriú <i></i> <Icon name="map-pin" /></span>
+          <h3>{r.tipo === 'rota' ? r.curto : 'Motorista na cidade'}</h3>
+          <span class="tags">{(selos[r.slug] || []).map((s) => <span class="s s1">{s}</span>)}</span>
+          <span class="go">Ver a rota <Icon name="arrow-right" /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

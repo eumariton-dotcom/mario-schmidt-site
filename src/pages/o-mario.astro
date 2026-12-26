@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import RedeParceiros from '../components/RedeParceiros.astro';
+import Veiculo from '../components/Veiculo.astro';
+import Destinos from '../components/Destinos.astro';
+import FormularioCotacao from '../components/FormularioCotacao.astro';
+import { TELEFONE_E164 } from '../data/site';
+const site = Astro.site!;
+const pessoa = {
+  '@context': 'https://schema.org', '@type': 'Person', '@id': new URL('/o-mario#pessoa', site).href,
+  name: 'Mario Schmidt', jobTitle: 'Motorista particular',
+  worksFor: { '@id': new URL('/#negocio', site).href },
+  image: new URL('/og/mario-schmidt.jpg', site).href, telephone: TELEFONE_E164,
+  homeLocation: { '@type': 'City', name: 'Balneário Camboriú' },
+};
+const trilha = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+  { '@type': 'ListItem', position: 2, name: 'Quem dirige', item: new URL('/o-mario', site).href },
+] };
+---
+<Base title="Quem é o Mario · Mario Schmidt Transporte Executivo"
+  description="Mario Schmidt, motorista particular em Balneário Camboriú há mais de seis anos, com carro de 7 lugares e bagageiro de teto. Quando não pode dirigir, indica um motorista parceiro."
+  atual="/o-mario" schema={[pessoa, trilha]}>
+  <Hero eyebrow="Quem dirige" titulo="Quem dirige" lead="Mario Schmidt, motorista particular em Balneário Camboriú. [CONFIRMAR: há mais de seis anos.] Carro de 7 lugares com bagageiro de teto, e uma rede de motoristas parceiros para quando eu não posso."
+    fatos={[{ icone: 'map-pin', texto: 'Balneário Camboriú' }, { icone: 'car', texto: '7 lugares, bagageiro' }, { icone: 'users', texto: 'Motoristas parceiros' }]} />
+  <RedeParceiros completo />
+  <Veiculo id="veiculo" />
+  <Destinos titulo="Para onde eu levo você" id="rotas" />
+  <FormularioCotacao />
+</Base>

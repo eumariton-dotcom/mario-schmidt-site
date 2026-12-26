@@ -1,0 +1,18 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+interface Props { paragrafos: string[]; saindoDe: string; indoPara: string; titulo?: string }
+const { paragrafos, saindoDe, indoPara, titulo = 'Como funciona' } = Astro.props;
+---
+<section class="sec" id="como-funciona" aria-labelledby="t-como">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <Eyebrow>{titulo}</Eyebrow>
+      <h2 class="h1" data-mask id="t-como">Do primeiro WhatsApp até a porta do seu destino</h2>
+    </div>
+    <div class="prose" data-reveal-group>
+      {paragrafos.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="sec-cta" data-reveal><BotaoWhatsApp origem="botao" saindoDe={saindoDe} indoPara={indoPara} telefone /></div>
+  </div>
+</section>

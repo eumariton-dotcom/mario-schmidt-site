@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+import foto from '../assets/fotos/mario-schmidt-carro-7-lugares-lateral.jpg';
+interface Props { id?: string; pin?: boolean }
+const { id = 'o-carro', pin = false } = Astro.props;
+---
+<section class="sec" id={id} aria-labelledby={`t-${id}`} data-pin-car={pin ? '' : undefined}>
+  <div class="wrap v">
+    <div class="ph" data-reveal={pin ? undefined : ''}>
+      <div class="frame"><Image src={foto} alt="Carro prata de 7 lugares com bagageiro de teto, visto de lado" widths={[480, 768, 1080]} sizes="(max-width: 900px) 100vw, 55vw" loading="lazy" quality={78} data-parallax={pin ? undefined : '0.06'} /></div>
+      <span class="stripe"></span>
+    </div>
+    <div data-reveal={pin ? undefined : ''}>
+      <Eyebrow>O carro</Eyebrow>
+      <h2 class="h1" id={`t-${id}`} data-mask={pin ? undefined : ''}>Sete lugares e espaço para as malas</h2>
+      <ul data-reveal-group={pin ? undefined : ''}>
+        <li><Icon name="users" /><span><b>Até 6 passageiros.</b> A família ou a equipe no mesmo carro.</span></li>
+        <li><Icon name="luggage" /><span><b>Bagageiro de teto.</b> As malas grandes vão em cima, e sobra lugar dentro.</span></li>
+        <li><Icon name="check" /><span><b>O Mario dirige.</b> Ou um motorista parceiro de confiança, combinado com você antes.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>

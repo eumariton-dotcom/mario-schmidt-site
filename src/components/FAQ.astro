@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+import type { Pergunta } from '../data/site';
+interface Props { itens: Pergunta[]; titulo?: string; id?: string; alt?: boolean }
+const { itens, titulo = 'Dúvidas que chegam no WhatsApp', id = 'duvidas', alt = false } = Astro.props;
+---
+<section class:list={['sec', alt && 'sec-alt']} id={id} aria-labelledby={`t-${id}`}>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <Eyebrow>Dúvidas</Eyebrow>
+      <h2 class="h1" data-mask id={`t-${id}`}>{titulo}</h2>
+    </div>
+    <div class="faq" data-reveal>
+      {itens.map((p, i) => (
+        <details open={i === 0}>
+          <summary><span>{p.q}</span><Icon name="chevron-down" /></summary>
+          <div class="ans"><p>{p.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

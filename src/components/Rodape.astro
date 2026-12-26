@@ -1,0 +1,32 @@
+---
+import { MARCA_EXTENSO, TELEFONE, WA_NUMERO, rotasPorOrdem, CIDADE } from '../data/site';
+import { u } from '../lib/url';
+const ano = new Date().getFullYear();
+---
+<footer class="inv">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <img src={u('/logos/mario-schmidt-logo-noite.svg')} alt={MARCA_EXTENSO} width="224" height="56" loading="lazy" />
+        <p style="max-width:340px">Transporte executivo com motorista, saindo de Balneário Camboriú para todo o litoral norte e o Vale.</p>
+      </div>
+      <div>
+        <h4>Rotas</h4>
+        <ul>{rotasPorOrdem.map((r) => <li><a href={u(`/${r.slug}`)}>{r.curto}</a></li>)}<li><a href={u('/o-mario')}>Quem dirige</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href={`https://wa.me/${WA_NUMERO}`} data-origem="rodape" target="_blank" rel="noopener">WhatsApp: {TELEFONE}</a></li>
+          <li>[CONFIRMAR Instagram: @marioschmidt ou outro]</li>
+          <li>[CONFIRMAR link do Perfil da Empresa no Google, quando existir]</li>
+          <li>{CIDADE}, SC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bot">
+      <span>© {ano} {MARCA_EXTENSO}</span>
+      <span><a href={u('/privacidade')}>Privacidade</a> · [CONFIRMAR CNPJ: pergunta 22]</span>
+    </div>
+  </div>
+</footer>

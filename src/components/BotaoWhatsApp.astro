@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { TELEFONE, WA_NUMERO, waLink } from '../data/site';
+interface Props {
+  origem: 'botao' | 'flutuante' | 'rodape';
+  saindoDe?: string; indoPara?: string;
+  texto?: string; telefone?: boolean; class?: string; grande?: boolean;
+}
+const { origem, saindoDe = 'Balneário Camboriú', indoPara = '', texto = 'Pedir cotação no WhatsApp', telefone = false, class: cls, grande = false } = Astro.props;
+const href = waLink(saindoDe, indoPara);
+---
+<div class:list={['bw', cls]}>
+  <a class:list={['btn', 'b-accent', grande && 'zap']} href={href} data-origem={origem} target="_blank" rel="noopener"><Icon name="message-circle" /> <span>{texto}</span></a>
+  {telefone && <p class="tel">Resposta pelo próprio Mario. Ou ligue: <a href={`tel:+${WA_NUMERO}`}>{TELEFONE}</a></p>}
+</div>

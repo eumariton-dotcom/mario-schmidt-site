@@ -1,0 +1,22 @@
+---
+// Assinatura do site: a linha tracejada de estrada se desenha da origem ao destino conforme a pessoa rola.
+interface Props { origem: string; destino: string; km?: number; minutos?: string; minutosNumero?: number }
+const { origem, destino, km, minutos, minutosNumero } = Astro.props;
+---
+<div class="road" aria-label={`Trajeto de ${origem} a ${destino}`}>
+  <div>
+    <svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="dash" d="M12 20 H588" vector-effect="non-scaling-stroke" />
+      <path class="draw" d="M12 20 H588" pathLength="1" vector-effect="non-scaling-stroke" data-draw />
+      <circle class="dot" cx="12" cy="20" r="7" vector-effect="non-scaling-stroke" />
+      <circle class="dot dot-end" cx="588" cy="20" r="7" vector-effect="non-scaling-stroke" />
+      <circle class="dot-car" cx="12" cy="20" r="6" data-roaddot />
+    </svg>
+    <div class="labels"><span class="pt">{origem}</span><span class="pt">{destino}</span></div>
+  </div>
+  <div class="nums">
+    {km && <div><p class="n" data-count={km}><span class="val">{km}</span><small>km</small></p><p class="d">aproximado, pela rodovia</p></div>}
+    {minutosNumero && <div><p class="n" data-count={minutosNumero}><span class="val">{minutosNumero}</span><small>min</small></p><p class="d">{minutos}</p></div>}
+    <div><p class="n"><span>7</span><small>lugares</small></p><p class="d">e bagageiro de teto</p></div>
+  </div>
+</div>

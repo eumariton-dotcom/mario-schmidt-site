@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+import { SERVICOS } from '../data/site';
+---
+<section class="sec sec-alt" id="servicos" aria-labelledby="t-servicos">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <Eyebrow>O que eu faço</Eyebrow>
+      <h2 class="h1" id="t-servicos" data-mask>Hora marcada, carro de 7 lugares e você fala direto comigo</h2>
+    </div>
+    <div class="grid-4" data-reveal-group>
+      {SERVICOS.map((s) => (
+        <div class="card"><span class="ico"><Icon name={s.icone} /></span><h3>{s.titulo}</h3><p>{s.texto}</p></div>
+      ))}
+    </div>
+    <div class="sec-cta" data-reveal><BotaoWhatsApp origem="botao" /></div>
+  </div>
+</section>

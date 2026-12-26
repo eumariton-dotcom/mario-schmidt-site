@@ -1,0 +1,83 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import Icon from '../components/Icon.astro';
+import { MARCA_EXTENSO, TELEFONE_E164, WA_NUMERO, AREA_SERVED, waLink } from '../data/site';
+import { u, PREVIEW } from '../lib/url';
+interface Props { title: string; description: string; indoPara?: string; atual?: string; schema?: object[]; noindex?: boolean }
+const { title, description, indoPara = '', atual = '', schema = [], noindex = false } = Astro.props;
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, ''), site).href;
+const og = new URL('/og/mario-schmidt.jpg', site).href;
+const negocio = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': new URL('/#negocio', site).href,
+  name: MARCA_EXTENSO, alternateName: 'Mario Schmidt',
+  description: 'Motorista particular em Balneário Camboriú. Aeroportos de Navegantes e Florianópolis, Beto Carrero World, eventos e passeios. Carro de 7 lugares com bagageiro de teto.',
+  url: site.href, telephone: TELEFONE_E164,
+  image: og, logo: new URL('/logos/ms-avatar-1080.png', site).href,
+  priceRange: '$$',
+  areaServed: AREA_SERVED.map((c, i) => (i === 0 ? { '@type': 'City', name: c, containedInPlace: { '@type': 'State', name: 'Santa Catarina' } } : { '@type': 'City', name: c })),
+  founder: { '@id': new URL('/o-mario#pessoa', site).href },
+  knowsLanguage: ['pt-BR'],
+  // sameAs (Perfil da Empresa, Instagram) e openingHoursSpecification entram quando confirmados (seo-geo, seção 6)
+};
+---
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <!-- Tag Manager instalado em 25/12/2026 a pedido do gestor-de-trafego (rastreamento.md, "O que entra no site", item 1). Contêiner sem versão publicada: nada dispara até o Tom publicar. Nenhuma tag direta (gtag, G-, AW-) neste site. -->
+  <!-- Google Tag Manager -->
+  <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TNNM3QB9');</script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {(noindex || PREVIEW) && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="theme-color" content="#111417" />
+  <link rel="icon" href={u('/logos/ms-selo.svg')} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={u('/logos/ms-avatar-1080.png')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={MARCA_EXTENSO} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href={u('/fonts/SairaCondensed-700.woff2')} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={u('/fonts/Barlow-400.woff2')} as="font" type="font/woff2" crossorigin />
+  <script is:inline>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced');try{if(sessionStorage.getItem('ms-pre')==='1')document.documentElement.classList.add('pre-done')}catch(e){}</script>
+  <script type="application/ld+json" set:html={JSON.stringify(negocio)} />
+  {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <ClientRouter fallback="swap" />
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TNNM3QB9"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <div class="pre" aria-hidden="true"><div class="pre-in"><svg viewBox="0 0 320 24" aria-hidden="true"><path class="pre-dash" d="M4 12 H316"/><path class="pre-draw" d="M4 12 H316" pathLength="1"/><circle class="pre-dot" cx="4" cy="12" r="5"/></svg><img class="pre-logo" src={u('/logos/mario-schmidt-logo-noite.svg')} alt="" width="240" height="60" /></div></div>
+  <div class="curtain" aria-hidden="true"></div>
+  <svg class="road-main" aria-hidden="true" focusable="false"><path class="rm-dash" d="M0 0"/><path class="rm-draw" d="M0 0" pathLength="1"/><circle class="rm-dot" r="6" cx="0" cy="0"/></svg>
+  <Cabecalho indoPara={indoPara} atual={atual} />
+  <main id="conteudo">
+    <slot />
+  </main>
+  <Rodape />
+  <a class="fab" href={waLink('Balneário Camboriú', indoPara)} data-origem="flutuante" target="_blank" rel="noopener" aria-label="Falar com o Mario no WhatsApp"><Icon name="message-circle" /></a>
+  <div class="bg-stripe" aria-hidden="true"></div>
+  <script src="../scripts/motion.ts"></script>
+</body>
+</html>

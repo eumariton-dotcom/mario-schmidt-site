@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import Eyebrow from './Eyebrow.astro';
+import { WA_NUMERO, TELEFONE, rotasDeTrajeto } from '../data/site';
+interface Props { saindoDe?: string; indoPara?: string; titulo?: string }
+const { saindoDe = 'Balneário Camboriú', indoPara = '', titulo = 'Peça sua cotação' } = Astro.props;
+const destinos = ['Aeroporto de Navegantes', 'Aeroporto de Florianópolis', 'Beto Carrero World', 'Itajaí', 'Blumenau', 'Pomerode', 'Outro destino'];
+if (indoPara && !destinos.includes(indoPara)) destinos.unshift(indoPara);
+---
+<section class="sec sec-alt" id="cotacao" aria-labelledby="t-cot">
+  <div class="wrap cot">
+    <div data-reveal>
+      <Eyebrow>Cotação</Eyebrow>
+      <h2 class="h1" data-mask id="t-cot">Me conte a viagem. Eu respondo com o valor.</h2>
+      <p class="body-lg" style="color:var(--ink-muted);margin:var(--space-4) 0 0">Nada é enviado para um servidor: o formulário monta a mensagem e abre a conversa comigo no WhatsApp, já com tudo preenchido.</p>
+      <p class="tel">Prefere ligar? <a href={`tel:+${WA_NUMERO}`}>{TELEFONE}</a></p>
+    </div>
+    <form class="form" data-cotacao data-numero={WA_NUMERO} novalidate data-reveal>
+      <h2>{titulo}</h2>
+      <label class="full">Saindo de<input type="text" name="saindo" value={saindoDe} required autocomplete="off" /><span class="msg">Diga de onde você sai.</span></label>
+      <label class="full">Indo para<select name="indo" required>{destinos.map((d) => <option selected={d === indoPara}>{d}</option>)}</select></label>
+      <label>Data<input type="text" name="data" placeholder="dd/mm/aaaa" inputmode="numeric" required /><span class="msg">Informe a data.</span></label>
+      <label>Horário<input type="text" name="horario" placeholder="00:00" inputmode="numeric" required /><span class="msg">Informe o horário de saída.</span></label>
+      <label>Passageiros<select name="passageiros">{['1','2','3','4','5','6','Mais de 6'].map((n) => <option selected={n === '2'}>{n}</option>)}</select></label>
+      <label>Malas<select name="malas">{['Sem malas','Até 4','5 ou mais'].map((n) => <option selected={n === 'Até 4'}>{n}</option>)}</select></label>
+      <button class="btn b-accent" type="submit"><Icon name="message-circle" /> <span class="lbl">Enviar pelo WhatsApp</span></button>
+      <p class="hint">Abre a conversa com os dados preenchidos.</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { u } from '../lib/url';
+---
+<Base title="Página não encontrada · Mario Schmidt" description="Esta página não existe. Fale com o Mario pelo WhatsApp ou volte ao início." noindex>
+  <section class="sec sec-inv inv" style="padding-top:calc(var(--space-24) + 56px);min-height:70svh">
+    <div class="wrap">
+      <Eyebrow>Erro 404</Eyebrow>
+      <h1 class="display" style="margin:var(--space-4) 0">Essa rota eu não faço.</h1>
+      <p class="body-lg" style="color:var(--on-inverse-muted);max-width:520px">A página que você procurou não existe. Mas as outras, sim: volte ao início ou me chame no WhatsApp.</p>
+      <div class="sec-cta"><BotaoWhatsApp origem="botao" /><a class="btn b-inv" href={u('/')}>Voltar ao início</a></div>
+    </div>
+  </section>
+</Base>

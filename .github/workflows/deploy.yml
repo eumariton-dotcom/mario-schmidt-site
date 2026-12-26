@@ -1,0 +1,37 @@
+name: Publicar no GitHub Pages (endereço provisório)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Endereço provisório: subpasta do GitHub Pages e noindex. No domínio final, tirar as duas linhas.
+      SITE_BASE: /mario-schmidt-site
+      PUBLIC_PREVIEW: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v5
+        with:
+          node-version: 24
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

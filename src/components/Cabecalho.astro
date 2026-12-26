@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { NAV, MARCA_EXTENSO, TELEFONE, WA_NUMERO, waLink, rotasPorOrdem } from '../data/site';
+import { u } from '../lib/url';
+interface Props { indoPara?: string; atual?: string }
+const { indoPara = '', atual = '' } = Astro.props;
+---
+<header class="hdr" data-header>
+  <div class="bar">
+    <a class="logo" href={u('/')} aria-label={`${MARCA_EXTENSO}, página inicial`}>
+      <img class="l-noite" src={u('/logos/mario-schmidt-logo-noite.svg')} alt="" width="176" height="44" />
+      <img class="l-claro" src={u('/logos/mario-schmidt-logo-claro.svg')} alt="" width="176" height="44" />
+    </a>
+    <nav aria-label="Seções do site">
+      {NAV.map((n) => <a href={u(n.href)} aria-current={atual === n.href ? 'page' : undefined}>{n.texto}</a>)}
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-celular"><Icon name="menu" /><span class="lbl">Menu</span></button>
+    <a class="btn b-accent" href={waLink('Balneário Camboriú', indoPara)} data-origem="botao" target="_blank" rel="noopener"><Icon name="message-circle" /> <span>Pedir cotação</span></a>
+  </div>
+  <div class="panel" id="menu-celular">
+    <a href={u('/')}><Icon name="arrow-right" /> Início</a>
+    {rotasPorOrdem.map((r) => <a href={u(`/${r.slug}`)}><Icon name="route" /> {r.curto}</a>)}
+    <a href={u('/o-mario')}><Icon name="users" /> Quem dirige</a>
+    <a href={u('/#duvidas')}><Icon name="chevron-down" /> Dúvidas</a>
+    <p class="tel">WhatsApp: <a href={`https://wa.me/${WA_NUMERO}`} data-origem="botao">{TELEFONE}</a></p>
+  </div>
+</header>

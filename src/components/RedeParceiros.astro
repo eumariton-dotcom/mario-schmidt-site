@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import foto from '../assets/fotos/mario-schmidt-ao-lado-do-carro.jpg';
+import { u } from '../lib/url';
+interface Props { completo?: boolean }
+const { completo = false } = Astro.props;
+---
+<section class="sec sec-alt" id="quem-dirige" aria-labelledby="t-quem">
+  <div class="wrap r">
+    <div class="who" data-reveal><Image src={foto} alt="Mario Schmidt ao lado do carro" widths={[420, 640, 900]} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" quality={78} data-parallax="0.06" /></div>
+    <div data-reveal>
+      <Eyebrow>Quem dirige</Eyebrow>
+      <h2 class="h1" data-mask id="t-quem">Você fala com o Mario. Ele resolve.</h2>
+      <p>Eu dirijo a maior parte das viagens. Quando a data já está ocupada ou o grupo pede mais de um carro, chamo um motorista parceiro que eu conheço e indico de olhos fechados.</p>
+      <p>O combinado continua sendo comigo: horário, valor e quem vai buscar você.</p>
+      {completo && <p>[CONFIRMAR com o Mario: há quanto tempo dirige (a ficha diz mais de seis anos), de onde é, por que o carro de 7 lugares.]</p>}
+      <div class="steps" data-reveal-group>
+        <div class="st"><b>1</b><span>Você me chama e conta a viagem.</span></div>
+        <div class="st"><b>2</b><span>Eu confirmo o valor e quem dirige.</span></div>
+        <div class="st"><b>3</b><span>No dia, o motorista já está esperando.</span></div>
+      </div>
+      {!completo && <p style="margin-top:var(--space-6)"><a class="btn b-link" href={u('/o-mario')}>Conhecer o Mario</a></p>}
+    </div>
+  </div>
+</section>

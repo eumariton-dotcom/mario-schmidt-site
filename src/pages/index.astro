@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import FaixaNumeros from '../components/FaixaNumeros.astro';
+import Servicos from '../components/Servicos.astro';
+import Destinos from '../components/Destinos.astro';
+import Veiculo from '../components/Veiculo.astro';
+import RedeParceiros from '../components/RedeParceiros.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import FAQ from '../components/FAQ.astro';
+import FormularioCotacao from '../components/FormularioCotacao.astro';
+import { FAQ_INICIAL } from '../data/site';
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: FAQ_INICIAL.filter((p) => !p.confirmar).map((p) => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })),
+};
+---
+<Base title="Mario Schmidt Transporte Executivo · Balneário Camboriú"
+  description="Motorista particular em Balneário Camboriú. Aeroportos de Navegantes e Florianópolis, Beto Carrero World, eventos e passeios. Carro de 7 lugares com bagageiro de teto."
+  schema={[faqSchema]}>
+  <Hero eyebrow="Transporte executivo em Balneário Camboriú" titulo="Você fala com o Mario. Ele resolve."
+    lead="Aeroportos, parques, eventos e viagens pela região, com hora marcada e carro de 7 lugares. Você fala direto comigo."
+    segundo={{ href: '#destinos', texto: 'Ver destinos' }} />
+  <FaixaNumeros itens={[
+    { n: 7, unidade: 'lugares', texto: 'Até 6 passageiros no mesmo carro, mais o motorista.' },
+    { n: 5, unidade: 'rotas', texto: 'Trajetos que faço toda semana saindo de Balneário Camboriú.' },
+    { n: 2, unidade: 'aeroportos', texto: 'Navegantes e Florianópolis, ida e volta.' },
+    { n: 1, unidade: 'contato', texto: 'Você combina tudo direto com o Mario.' },
+  ]} />
+  <Servicos />
+  <Destinos horizontal />
+  <Veiculo pin />
+  <RedeParceiros />
+  <Depoimentos />
+  <FAQ itens={FAQ_INICIAL} />
+  <FormularioCotacao />
+</Base>

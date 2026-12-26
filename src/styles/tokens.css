@@ -1,0 +1,102 @@
+/* Mario Schmidt Transporte Executivo — gerado a partir de tokens.json */
+@font-face{font-family:'Saira Condensed';src:url('/fonts/SairaCondensed-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Saira Condensed';src:url('/fonts/SairaCondensed-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Saira Condensed';src:url('/fonts/SairaCondensed-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Saira Extra Condensed';src:url('/fonts/SairaExtraCondensed-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url('/fonts/Barlow-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url('/fonts/Barlow-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url('/fonts/Barlow-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url('/fonts/Barlow-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+:root, [data-theme="light"] {
+  --preto-900: #111417;
+  --grafite-800: #1C2126;
+  --grafite-600: #3A424A;
+  --prata-400: #AEB5BC;
+  --prata-200: #DDE1E5;
+  --prata-100: #F1F3F5;
+  --latao-500: #C9A24B;
+  --latao-700: #7A5C14;
+  --latao-100: #F6EEDB;
+  --branco: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-alt: #F1F3F5;
+  --surface-inverse: #111417;
+  --on-inverse: #FFFFFF;
+  --on-inverse-muted: #AEB5BC;
+  --ink: #111417;
+  --ink-muted: #55606B;
+  --line: #DDE1E5;
+  --border: #6B747D;
+  --primary: #111417;
+  --on-primary: #FFFFFF;
+  --accent: var(--latao-500);
+  --on-accent: var(--preto-900);
+  --accent-text: var(--latao-700);
+  --focus: var(--latao-700);
+  --success: #1B7A47;
+  --danger: #B3261E;
+  --shadow-1: 0 1px 2px rgba(17, 20, 23, 0.06), 0 4px 12px rgba(17, 20, 23, 0.08);
+  --shadow-2: 0 12px 32px rgba(17, 20, 23, 0.22);
+}
+[data-theme="dark"] {
+  --preto-900: #111417;
+  --grafite-800: #1C2126;
+  --grafite-600: #3A424A;
+  --prata-400: #AEB5BC;
+  --prata-200: #DDE1E5;
+  --prata-100: #F1F3F5;
+  --latao-500: #C9A24B;
+  --latao-700: #7A5C14;
+  --latao-100: #F6EEDB;
+  --branco: #FFFFFF;
+  --surface: #111417;
+  --surface-alt: #1C2126;
+  --surface-inverse: #1C2126;
+  --on-inverse: #F1F3F5;
+  --on-inverse-muted: #AEB5BC;
+  --ink: #F1F3F5;
+  --ink-muted: #AEB5BC;
+  --line: #3A424A;
+  --border: #8A939C;
+  --primary: #F1F3F5;
+  --on-primary: #111417;
+  --accent: var(--latao-500);
+  --on-accent: var(--preto-900);
+  --accent-text: var(--latao-500);
+  --focus: var(--latao-500);
+  --success: #6FD39C;
+  --danger: #FF8A80;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --container-max: 1200px;
+  --measure: 640px;
+  --slant: 11deg;
+  --font-display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --font-marca: "Saira Extra Condensed", "Saira Condensed", "Arial Narrow", sans-serif;
+  --font-sans: Barlow, "Segoe UI", system-ui, sans-serif;
+}
+.display-xl { font-family: var(--font-display); font-size: 72px; line-height: 72px; font-weight: 700; letter-spacing: -0.005em; }
+.display { font-family: var(--font-display); font-size: 52px; line-height: 54px; font-weight: 700; }
+.h1 { font-family: var(--font-display); font-size: 38px; line-height: 42px; font-weight: 600; }
+.h2 { font-family: var(--font-display); font-size: 27px; line-height: 32px; font-weight: 600; }
+.h3 { font-family: var(--font-display); font-size: 21px; line-height: 26px; font-weight: 600; }
+.eyebrow { font-family: var(--font-display); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.numero { font-family: var(--font-display); font-size: 56px; line-height: 56px; font-weight: 700; }
+.marca { font-family: var(--font-marca); font-size: 64px; line-height: 64px; font-weight: 700; }
+.body-lg { font-family: var(--font-sans); font-size: 19px; line-height: 30px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 27px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 16px; line-height: 20px; font-weight: 600; }
+.caption { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
