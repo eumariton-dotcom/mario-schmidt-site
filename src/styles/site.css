@@ -117,9 +117,9 @@ h1,h2,h3,h4{margin:0;font-family:var(--font-display);text-wrap:balance}
 .hero .pic-edge{position:absolute;inset:0;background:var(--latao-500);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%);transform:translateX(-8px);pointer-events:none}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0}
-  .hero .media{grid-row:1;margin:0;height:min(60vw,420px)}
+  .hero .media{grid-row:1;margin:68px 0 0;height:min(108vw,560px)} /* alto o bastante para o Mario de corpo inteiro, mesmo com a câmera aproximando no fim do laço (Tom, 26/12) */
   .hero .pic{clip-path:polygon(0 0,100% 0,100% calc(100% - 10.5vw),0 100%)}
-  .hero .pic img,.hero .pic video{inset:0;height:100%;object-position:50% 40%}
+  .hero .pic img,.hero .pic video{inset:0;height:100%;object-position:50% 78%}
   .hero .pic-edge{clip-path:polygon(0 0,100% 0,100% calc(100% - 10.5vw),0 100%);transform:translateY(6px)}
   .hero .txt{padding:var(--space-8) var(--space-6) var(--space-16)}
   .hero h1{font-size:40px;line-height:42px}
