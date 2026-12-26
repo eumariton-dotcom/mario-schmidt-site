@@ -88,7 +88,7 @@ h1,h2,h3,h4{margin:0;font-family:var(--font-display);text-wrap:balance}
   .hdr nav{display:none}.hdr .menu-btn{display:inline-flex}
   .hdr .bar{padding:var(--space-3) var(--space-4);gap:var(--space-3)}
   .hdr{background:var(--surface-inverse)} /* no celular a foto fica no topo: o logo nunca sobre foto clara (brand book) */
-  .hdr .bar .btn span{display:none}.hdr .bar .btn{padding:var(--space-3)}
+  .hdr .bar .btn{display:none} /* no celular o WhatsApp é o botão flutuante (Tom, 26/12) */
   .hdr .panel{position:fixed;inset:0;background:var(--surface-inverse);color:var(--on-inverse);padding:calc(var(--space-16) + var(--space-4)) var(--space-6) var(--space-8);transform:translateY(-100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s linear .35s;z-index:-1;display:flex;flex-direction:column;gap:var(--space-3);overflow:auto;overscroll-behavior:contain}
   .hdr.is-open .panel{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
   .hdr.is-open{background:var(--surface-inverse);box-shadow:none}
